@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eliandro Lisboa — Criação de Sites Profissionais | Luanda, Angola</title>
+  <meta name="description" content="Landing page de serviços de Criação de Sites Profissionais por Eliandro Lisboa, em Luanda, Angola. Websites modernos, rápidos e responsivos." />
+  <meta name="theme-color" content="#2563eb" />
+  <style>
+    /* ==========================
+       Variáveis & Reset simples
+       ========================== */
+    :root {
+      --bg: #f8fafc;           /* fundo neutro claro */
+      --panel: #ffffff;        /* cartões/painéis */
+      --text: #0f172a;         /* cinza muito escuro para texto */
+      --muted: #475569;        /* texto secundário */
+      --border: #e2e8f0;       /* linhas suaves */
+      --accent: #2563eb;       /* azul - cor de acento */
+      --accent-600: #1d4ed8;
+      --accent-700: #1e40af;
+      --success: #16a34a;      /* verde opcional para ícones */
+      --shadow: 0 10px 20px rgba(2, 6, 23, 0.08);
+      --radius: 14px;
+      --container: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 50% -100px, #eef2ff 0%, transparent 60%), var(--bg);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1, h2, h3 { line-height: 1.2; margin: 0 0 10px; }
+    p { margin: 0 0 14px; color: var(--muted); }
+
+    /* Acessibilidade: focos visíveis */
+    :focus-visible {
+      outline: 3px solid color-mix(in oklab, var(--accent), white 20%);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    /* ==========================
+       Layout básico
+       ========================== */
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 64px 0;
+    }
+
+    /* ==========================
+       Header & Navegação
+       ========================== */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: saturate(120%) blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-weight: 800; letter-spacing: 0.2px; color: var(--text);
+    }
+    .brand .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-700));
+      color: #fff; font-weight: 900; font-size: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Nav links */
+    nav[aria-label="Principal"] ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 18px; }
+    nav[aria-label="Principal"] a { color: var(--text); font-weight: 600; padding: 8px 10px; border-radius: 8px; }
+    nav[aria-label="Principal"] a:hover { background: #eef2ff; text-decoration: none; }
+
+    /* Botão menu (mobile) */
+    .nav-toggle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--text); cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .nav-toggle:hover { transform: translateY(-1px); background: #f1f5f9; }
+
+    /* Menu mobile inicialmente escondido */
+    .nav-links { display: none; }
+    header.site-header.open .nav-links { display: block; }
+
+    @media (min-width: 900px) {
+      .nav-toggle { display: none; }
+      .nav-links { display: block !important; }
+      nav[aria-label="Principal"] ul { gap: 22px; }
+    }
+
+    /* ==========================
+       Hero
+       ========================== */
+    .hero {
+      padding: 64px 0 40px;
+      display: grid; grid-template-columns: 1fr; gap: 28px;
+    }
+    .hero h1 { font-size: clamp(28px, 3.2vw + 12px, 44px); }
+    .hero p { font-size: clamp(16px, 1vw + 12px, 19px); }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--accent); color: #fff; font-weight: 700;
+      border: none; padding: 12px 18px; border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); text-decoration: none; background: var(--accent-600); box-shadow: 0 10px 24px rgba(37,99,235,.34); }
+    .btn.secondary { background: #0f172a; box-shadow: 0 8px 20px rgba(2,6,23,.18); }
+    .btn.secondary:hover { background: #0b1220; }
+
+    .subtle {
+      color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14px;
+    }
+
+    /* ==========================
+       Grades reutilizáveis
+       ========================== */
+    .grid {
+      display: grid; gap: 18px;
+    }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(2,6,23,0.10); }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #ecf3ff; color: var(--accent); font-weight: 700; font-size: 12px;
+      border-radius: 999px; padding: 6px 10px; letter-spacing: .3px;
+    }
+
+    /* ==========================
+       Secções específicas
+       ========================== */
+    /* Serviços */
+    .service-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      display: grid; place-items: center; background: #e2ecff; color: var(--accent);
+      box-shadow: inset 0 0 0 1px rgba(37,99,235,0.2);
+    }
+
+    /* Portfólio */
+    .portfolio-thumb { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    figure { margin: 0; }
+    figcaption { margin-top: 10px; font-weight: 600; color: var(--text); }
+
+    /* Preços */
+    .price {
+      font-size: 36px; font-weight: 800; color: var(--text);
+    }
+    .price small { font-size: 14px; color: var(--muted); font-weight: 500; }
+    .features { list-style: none; padding: 0; margin: 10px 0 16px; display: grid; gap: 8px; }
+    .features li { display: flex; align-items: start; gap: 10px; }
+    .features svg { flex: 0 0 18px; color: var(--success); }
+
+    /* Contacto */
+    .contact-card { display: grid; gap: 10px; }
+    .contact-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .contact-row a { white-space: nowrap; }
+
+    /* ==========================
+       Animações & Aparecimento
+       ========================== */
+    .js .reveal { opacity: 0; transform: translateY(14px); }
+    .js .reveal.visible { opacity: 1; transform: translateY(0); transition: opacity .6s ease, transform .6s ease; }
+    .delay-1 { transition-delay: .05s; }
+    .delay-2 { transition-delay: .12s; }
+    .delay-3 { transition-delay: .18s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal, .js .reveal.visible { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .btn, .card { transition: none !important; }
+    }
+
+    /* Utilitários */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .center { text-align: center; }
+    .muted { color: var(--muted); }
+    .stack-8 > * + * { margin-top: 8px; }
+    .stack-12 > * + * { margin-top: 12px; }
+    .stack-16 > * + * { margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <!-- Link de salto para acessibilidade -->
+  <a class="sr-only" href="#conteudo">Saltar para o conteúdo principal</a>
+
+  <!-- ==========================
+       Header com logo/nome e navegação
+       ========================== -->
+  <header class="site-header" id="topo">
+    <div class="container nav-bar">
+      <a href="#topo" class="brand" aria-label="Página inicial - Eliandro Lisboa">
+        <span class="logo" aria-hidden="true">EL</span>
+        <span>Eliandro Lisboa</span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-principal">
+        <!-- Ícone hambúrguer -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="nav-links" id="nav-principal">
+        <nav aria-label="Principal">
+          <ul>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#portfolio">Portfólio</a></li>
+            <li><a href="#precos">Preços</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ==========================
+         Secção Hero com proposta de valor e CTA
+         ========================== -->
+    <section class="section hero">
+      <div class="container">
+        <div class="reveal">
+          <span class="chip">Criação de Sites Profissionais</span>
+          <h1>Sites modernos e rápidos para o seu negócio em <span style="white-space: nowrap;">Luanda, Angola</span>.</h1>
+          <p>Transforme a sua presença online com um website profissional, responsivo e otimizado para resultados. Do conceito ao lançamento — tudo feito com atenção ao detalhe.</p>
+          <div class="cta-row">
+            <a class="btn" href="#contacto" aria-label="Pedir orçamento">Pedir orçamento</a>
+            <a class="btn secondary" href="#portfolio" aria-label="Ver portfólio">Ver portfólio</a>
+          </div>
+          <div class="subtle" aria-hidden="true">Sem complicações, sem frameworks externos.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================
+         Serviços (até 3)
+         ========================== -->
+    <section id="servicos" class="section">
+      <div class="container">
+        <header class="center reveal"><h2>Serviços</h2><p>Do design ao desenvolvimento — soluções completas.</p></header>
+        <div class="grid grid-3" style="margin-top: 22px;">
+          <article class="card reveal delay-1" aria-label="Serviço: Website Institucional">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="2"/><path d="M4 10h16" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h3>Website Institucional</h3>
+            <p>Apresente a sua marca com um site elegante, rápido e responsivo.</p>
+          </article>
+
+          <article class="card reveal delay-2" aria-label="Serviço: Loja Online">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6h12l-1 10H7L6 6z" stroke="currentColor" stroke-width="2"/><path d="M9 6l.5-2h5L15 6" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h3>Loja Online</h3>
+            <p>Venda com segurança e simplicidade, pronto para pagamentos e envios.</p>
+          </article>
+
+          <article class="card reveal delay-3" aria-label="Serviço: Landing Pages">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="2"/><path d="M4 9h16M8 4v16" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h3>Landing Pages</h3>
+            <p>Campanhas que convertem com copy claro e chamadas para ação eficazes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================
+         Portfólio (3 exemplos)
+         ========================== -->
+    <section id="portfolio" class="section" aria-labelledby="titulo-portfolio">
+      <div class="container">
+        <header class="center reveal"><h2 id="titulo-portfolio">Portfólio</h2><p>Alguns exemplos de projetos recentes.</p></header>
+        <div class="grid grid-3" style="margin-top: 22px;">
+          <figure class="reveal delay-1">
+            <div class="portfolio-thumb">
+              <img alt="Exemplo de website institucional minimalista com cabeçalho claro e secções bem espaçadas" src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23eef2ff'/><stop offset='100%' stop-color='%23ffffff'/></linearGradient></defs><rect width='100%25' height='100%25' fill='url(%23g)'/><rect x='40' y='40' width='720' height='60' rx='12' fill='%232563eb' opacity='0.9'/><rect x='40' y='130' width='500' height='24' rx='8' fill='%230f172a' opacity='0.7'/><rect x='40' y='170' width='600' height='18' rx='8' fill='%23475569' opacity='0.6'/><rect x='40' y='210' width='580' height='18' rx='8' fill='%23475569' opacity='0.4'/><rect x='40' y='260' width='340' height='180' rx='14' fill='%23ffffff' stroke='%23e2e8f0'/><rect x='410' y='260' width='350' height='180' rx='14' fill='%23ffffff' stroke='%23e2e8f0'/></svg>" />
+            </div>
+            <figcaption>Website Institucional</figcaption>
+          </figure>
+
+          <figure class="reveal delay-2">
+            <div class="portfolio-thumb">
+              <img alt="Exemplo de loja online com cartões de produto e botão de compra destacado" src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%25' height='100%25' fill='%23f8fafc'/><rect x='50' y='50' width='700' height='70' rx='12' fill='%230f172a' opacity='0.85'/><rect x='50' y='150' width='210' height='260' rx='16' fill='%23ffffff' stroke='%23e2e8f0'/><rect x='290' y='150' width='210' height='260' rx='16' fill='%23ffffff' stroke='%23e2e8f0'/><rect x='530' y='150' width='220' height='260' rx='16' fill='%23ffffff' stroke='%23e2e8f0'/><rect x='70' y='380' width='170' height='24' rx='8' fill='%230f172a' opacity='0.7'/><rect x='310' y='380' width='170' height='24' rx='8' fill='%230f172a' opacity='0.7'/><rect x='550' y='380' width='180' height='24' rx='8' fill='%230f172a' opacity='0.7'/><rect x='550' y='420' width='120' height='28' rx='8' fill='%232563eb' opacity='0.9'/></svg>" />
+            </div>
+            <figcaption>Loja Online</figcaption>
+          </figure>
+
+          <figure class="reveal delay-3">
+            <div class="portfolio-thumb">
+              <img alt="Exemplo de landing page com título grande e botão de ação em destaque" src="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%25' height='100%25' fill='%23ffffff'/><rect x='60' y='70' width='680' height='40' rx='10' fill='%230f172a' opacity='0.9'/><rect x='60' y='130' width='620' height='18' rx='8' fill='%23475569' opacity='0.6'/><rect x='60' y='160' width='600' height='18' rx='8' fill='%23475569' opacity='0.5'/><rect x='60' y='210' width='230' height='44' rx='12' fill='%232563eb' opacity='0.95'/><rect x='60' y='280' width='320' height='170' rx='14' fill='%23f8fafc' stroke='%23e2e8f0'/></svg>" />
+            </div>
+            <figcaption>Landing Page</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================
+         Preços (opções simples)
+         ========================== -->
+    <section id="precos" class="section" aria-labelledby="titulo-precos">
+      <div class="container">
+        <header class="center reveal"><h2 id="titulo-precos">Preços</h2><p>Planos simples para diferentes necessidades.</p></header>
+        <div class="grid grid-3" style="margin-top: 22px;">
+          <article class="card reveal delay-1" aria-label="Plano Essencial">
+            <h3>Essencial</h3>
+            <div class="price">Kz 120.000 <small>aprox.</small></div>
+            <ul class="features">
+              <li>
+                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 20 8l-1.4-1.4z"/></svg>
+                Até 4 secções
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 20 8l-1.4-1.4z"/></svg>
+                Design responsivo
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 20 8l-1.4-1.4z"/></svg>
+                Otimização básica
+              </li>
+            </ul>
+            <a class="btn" href="#contacto">Escolher plano</a>
+          </article>
+
+          <article class="card reveal delay-2" aria-label="Plano Profissional">
+            <h3>Profissional</h3>
+            <div class="price">Kz 220.000 <small>aprox.</small></div>
+            <ul class="features">
+              <li>
+                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 20 8l-1.4-1.4z"/></svg>
+                Até 8 secções
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 20 8l-1.4-1.4z"/></svg>
+                Integrações simples
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 20 8l-1.4-1.4z"/></svg>
+                Formulário de contacto
+              </li>
+            </ul>
+            <a class="btn" href="#contacto">Escolher plano</a>
+          </article>
+
+          <article class="card reveal delay-3" aria-label="Plano Loja Online">
+            <h3>Loja Online</h3>
+            <div class="price">Sob consulta</div>
+            <ul class="features">
+              <li>
+                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 20 8l-1.4-1.4z"/></svg>
+                Catálogo de produtos
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 20 8l-1.4-1.4z"/></svg>
+                Pagamentos e envios
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M9 16.2l-3.5-3.5-1.4 1.4L9 19 20 8l-1.4-1.4z"/></svg>
+                Suporte e manutenção
+              </li>
+            </ul>
+            <a class="btn" href="#contacto">Pedir proposta</a>
+          </article>
+        </div>
+        <p class="center muted" style="margin-top: 14px;">Valores indicativos. Emito proposta detalhada conforme a sua necessidade.</p>
+      </div>
+    </section>
+
+    <!-- ==========================
+         Contacto (e-mail, telefone e mailto)
+         ========================== -->
+    <section id="contacto" class="section" aria-labelledby="titulo-contacto">
+      <div class="container">
+        <header class="center reveal"><h2 id="titulo-contacto">Contacto</h2><p>Vamos conversar sobre o seu projeto.</p></header>
+        <div class="card reveal delay-1 contact-card" style="margin-top: 22px;">
+          <div class="contact-row">
+            <strong>Nome / marca:</strong>
+            <span>Eliandro Lisboa</span>
+          </div>
+          <div class="contact-row">
+            <strong>Serviço:</strong>
+            <span>Criação de Sites Profissionais</span>
+          </div>
+          <div class="contact-row">
+            <strong>Local:</strong>
+            <span>Luanda, Angola</span>
+          </div>
+          <div class="contact-row">
+            <strong>Telefone:</strong>
+            <a href="tel:+244921130839" aria-label="Ligar para +244 921130839">+244 921130839</a>
+          </div>
+          <div class="contact-row">
+            <strong>E-mail:</strong>
+            <a href="mailto:eliamdrolisboa007@gmail.com" aria-label="Enviar email para eliamdrolisboa007@gmail.com">eliamdrolisboa007@gmail.com</a>
+          </div>
+          <div class="contact-row" style="margin-top: 6px;">
+            <!-- Botão mailto com assunto e corpo pré-preenchidos -->
+            <a class="btn" href="mailto:eliamdrolisboa007@gmail.com?subject=Pedido%20de%20Or%C3%A7amento%20-%20Cria%C3%A7%C3%A3o%20de%20Sites%20Profissionais&body=Ol%C3%A1%20Eliandro%2C%0A%0AGostaria%20de%20um%20or%C3%A7amento%20para%20um%20site.%0A%0ANome%3A%20%5BSeu%20nome%5D%0AEmpresa%3A%20%5BNome%20da%20empresa%5D%0AObjetivo%20do%20site%3A%20%5BDescreva%5D%0APrazo%3A%20%5BSe%20houver%5D%0A%0AMuito%20obrigado!" aria-label="Enviar pedido de orçamento por e-mail">
+              Enviar pedido por e-mail
+            </a>
+            <a class="btn secondary" href="#topo" aria-label="Voltar ao topo">Voltar ao topo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================
+       Rodapé simples
+       ========================== -->
+  <footer class="section" aria-label="Rodapé">
+    <div class="container center muted">
+      <p>&copy; <span id="ano"></span> Eliandro Lisboa — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Ativa classe .js para habilitar animações progressivamente
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+
+    // Atualiza ano no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+
+    // Menu mobile: abre/fecha navegação
+    (function () {
+      const header = document.querySelector('header.site-header');
+      const toggle = document.getElementById('nav-toggle');
+      if (!header || !toggle) return;
+      toggle.addEventListener('click', function () {
+        const isOpen = header.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      // Fecha o menu ao navegar
+      document.querySelectorAll('#nav-principal a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          header.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+
+    // Aparecimento suave de elementos com IntersectionObserver
+    (function () {
+      if (!('IntersectionObserver' in window)) {
+        // Fallback: torna tudo visível
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
+        return;
+      }
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: prefersReduced ? 0 : 0.12, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+
+  <noscript>
+    <!-- Acessibilidade: se JS estiver desativado, conteúdo já aparece sem animações -->
+    <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
+  </noscript>
+</body>
+</html>
